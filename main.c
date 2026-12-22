@@ -1,8 +1,8 @@
 #include <stdio.h>
 #include <string.h>
-// run length coding project
+#include <stdlib.h>
 
-void encode(const char *in, char *out)
+void encode(char *in, char *out)
 {   
     int repeate = 0;
     for(int i = 1; i <= strlen(in); i++) // i = 1 to skip the in[-1]
@@ -11,7 +11,7 @@ void encode(const char *in, char *out)
         else
         {   
             repeate++;
-            char unitOut[sizeof(int) + sizeof(char)]; // add the char and repeat number to output
+            char unitOut[sizeof(int) + sizeof(char)];
             sprintf(unitOut, "%d%c", repeate, in[i - 1]);
             strcat(out, unitOut);
             repeate = 0;
@@ -19,15 +19,25 @@ void encode(const char *in, char *out)
     }
 }
 
-void decode(const char *in, char *out)
+void decode(char *in, char *out)
 {   
-    for(int i = 1; i <= strlen(in); i++)
-    {   
-       
+    char *orginalPointer = NULL;
+    char *nextPointer = NULL;
+    for(int i = 0; i <= strlen(in); i++)
+    {       
+        // phraseing
+        orginalPointer = &in[i];
+        long repeat = strtol(in, &nextPointer, 10);
+        for(int j = 0; j < repeat; j++)
+        {
+            sprintf(out, "%c", *nextPointer);
+        }
+        i += (nextPointer - orginalPointer);
     }
-    // phraseing
-    // sprintf
+    sprintf(out, "\0");
 }
+
+// TOOD file IO
 
 int main(int argc, char *argv[])
 {   
@@ -47,7 +57,7 @@ int main(int argc, char *argv[])
     else if(!strcmp(argv[1], "decode"))
     {
         printf("Now running decode with string: %s\n", argv[2]);
-        char out[sizeof(argv[2]) * 2] = "";
+        char out[sizeof(argv[2]) * 100] = ""; // idk what will the size be
         decode(argv[2], out);
         printf("%s\n", out);
     }
