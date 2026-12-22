@@ -5,10 +5,9 @@
 void encode(const char *in, char *out)
 {   
     int repeate = 0;
-    for(int i = 0; i <= strlen(in); i++)
+    for(int i = 1; i <= strlen(in); i++) // i = 1 to skip the in[-1]
     {   
-        if(i == 0);
-        else if(in[i] == in[i - 1]) repeate++;
+        if(in[i] == in[i - 1]) repeate++;
         else
         {   
             repeate++;
@@ -20,6 +19,15 @@ void encode(const char *in, char *out)
     }
 }
 
+void decode(const char *in, char *out)
+{   
+    for(int i = 1; i <= strlen(in); i++)
+    {   
+       
+    }
+    // phraseing
+    // sprintf
+}
 
 int main(int argc, char *argv[])
 {   
@@ -32,17 +40,18 @@ int main(int argc, char *argv[])
     if(!strcmp(argv[1], "encode"))
     {
         printf("Now running encode with string: %s\n", argv[2]);
-        char out[1000] = "";
+        char out[sizeof(argv[2]) * 2] = "";
         encode(argv[2], out);
         printf("%s\n", out);
-        return 0;
     }
     else if(!strcmp(argv[1], "decode"))
     {
+        printf("Now running decode with string: %s\n", argv[2]);
+        char out[sizeof(argv[2]) * 2] = "";
+        decode(argv[2], out);
+        printf("%s\n", out);
+    }
+    else return 1;
+    return 0;
 
-    }
-    else 
-    {
-        return 1;
-    }
 }
